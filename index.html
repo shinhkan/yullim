@@ -230,7 +230,7 @@ footer .thanks{font-family:var(--font-display);font-size:17px;color:var(--ink);m
   <section id="part1">
     <div class="eyebrow">PART 1</div>
     <h2>1부</h2>
-    <div class="legend"><i><span class="dot"></span>이름: 연주자 카드·소개 영상</i><i><span class="ul"></span>곡명: 곡 이야기·미리 듣기</i></div>
+    <div class="legend"><i><span class="dot"></span>이름: 연주자 카드·소개 영상</i><i><span class="ul"></span>곡명: 나무위키 곡 이야기</i></div>
     <ol class="prog" id="list1"></ol>
   </section>
 
@@ -301,51 +301,53 @@ const VIDEOS = {
   // "임상아": "https://youtu.be/xxxxxxxx",
 };
 
-/* 곡 정보: t=곡명, c=작곡가, w=나무위키 문서(있을 때만). w가 없으면 유튜브 '미리 듣기'로 연결 */
-const P = (t, c="", w="") => ({t, c, w});
+/* 곡 정보: t=곡명, c=작곡가, w=나무위키 문서 제목, k=연결 종류
+   k: song(곡 문서) · film(영화 문서) · composer(작곡가 문서) · form(음악 형식 문서) · book(피아노 소곡집 문서) */
+const P = (t, c, w, k) => ({t, c, w, k});
+const BOOK = (t, c="") => P(t, c, "피아노 소곡집", "book");
 
 /* 무대 목록: 이 배열 순서가 곧 연주 순서입니다. 줄을 위아래로 옮기면 순서가 바뀝니다. */
 const PART1 = [
-  {who:["임상아"],  pieces:[P("에델바이스","R. 로저스","에델바이스(노래)"), P("Fiesta Is Fun")]},
-  {who:["고연서"],  pieces:[P("Galactic Intruder","M. Mier")]},
-  {who:["고연준"],  pieces:[P("인디언 춤","W. Gillock")]},
-  {who:["손혜윤"],  pieces:[P("Puppet Dance","B. Eric"), P("사랑의 인사","E. Elgar","사랑의 인사")]},
-  {who:["신태율"],  pieces:[P("Firefly Fantasy","D. Vandall")]},
-  {who:["이승아"],  pieces:[P("미스테리 마녀")]},
-  {who:["김시온"],  pieces:[P("Alla Capriccio","W. Gillock"), P("Part of Your World","영화 〈인어공주〉 OST","Part of Your World")]},
-  {who:["박서율"],  pieces:[P("In Classic Style","W. Gillock")]},
-  {who:["김주호"],  pieces:[P("반딧불","R. Faber")]},
-  {who:["김주은"],  pieces:[P("Sonatina","H. Lichner"), P("Swans in the Sunset","M. Bober")]},
-  {who:["윤지윤"],  pieces:[P("Sonatine","W. Gillock"), P("Melody in F, Op.3 No.1","A. Rubinstein","안톤 루빈시테인")]},
-  {who:["강아린"],  pieces:[P("Caprice"), P("고양이 피아노")]},
-  {who:["강해린"],  pieces:[P("The Rainbow Connection","영화 〈머펫 무비〉 OST","Rainbow Connection")]},
-  {who:["장은서"],  pieces:[P("Third Sonatina in G"), P("꿈꾸던…")]},
-  {who:["김시온","박서율"], kind:"duo", pieces:[P("여우야","전래동요")]},
-  {who:["문로아","강아린","강해린"], kind:"duo", pieces:[P("라데츠키 행진곡","J. Strauss I","라데츠키 행진곡")]},
-  {who:["이아림","김지윤"], kind:"duo", pieces:[P("Butterfly","영화 〈국가대표〉 OST","Butterfly(러브홀릭스)")]}
+  {who:["임상아"],  pieces:[P("에델바이스","R. 로저스","에델바이스(노래)","song"), BOOK("Fiesta Is Fun")]},
+  {who:["고연서"],  pieces:[BOOK("Galactic Intruder","M. Mier")]},
+  {who:["고연준"],  pieces:[BOOK("인디언 춤","W. Gillock")]},
+  {who:["손혜윤"],  pieces:[BOOK("Puppet Dance","B. Eric"), P("사랑의 인사","E. Elgar","사랑의 인사","song")]},
+  {who:["신태율"],  pieces:[P("Firefly Fantasy","D. Vandall","환상곡","form")]},
+  {who:["이승아"],  pieces:[BOOK("미스테리 마녀")]},
+  {who:["김시온"],  pieces:[P("Alla Capriccio","W. Gillock","기상곡","form"), P("Part of Your World","영화 〈인어공주〉 OST","Part of Your World","song")]},
+  {who:["박서율"],  pieces:[BOOK("In Classic Style","W. Gillock")]},
+  {who:["김주호"],  pieces:[BOOK("반딧불","R. Faber")]},
+  {who:["김주은"],  pieces:[P("Sonatina","H. Lichner","소나티네","form"), BOOK("Swans in the Sunset","M. Bober")]},
+  {who:["윤지윤"],  pieces:[P("Sonatine","W. Gillock","소나티네","form"), P("Melody in F, Op.3 No.1","A. Rubinstein","안톤 루빈시테인","composer")]},
+  {who:["강아린"],  pieces:[P("Caprice","","기상곡","form"), BOOK("고양이 피아노")]},
+  {who:["강해린"],  pieces:[P("The Rainbow Connection","영화 〈머펫 무비〉 OST","머펫 무비","film")]},
+  {who:["장은서"],  pieces:[P("Third Sonatina in G","","소나티네","form"), BOOK("꿈꾸던…")]},
+  {who:["김시온","박서율"], kind:"duo", pieces:[P("여우야","전래동요","여우야 여우야","song")]},
+  {who:["문로아","강아린","강해린"], kind:"duo", pieces:[P("라데츠키 행진곡","J. Strauss I","라데츠키 행진곡","song")]},
+  {who:["이아림","김지윤"], kind:"duo", pieces:[P("Butterfly","영화 〈국가대표〉 OST","Butterfly(러브홀릭스)","song")]}
 ];
 const PART2 = [
-  {who:["배은하"],  pieces:[P("Holiday in Paris","W. Gillock")]},
-  {who:["문로아"],  pieces:[P("Forest Fantasy"), P("오페레타 〈박쥐〉 서곡 중","J. Strauss II","박쥐(오페레타)")]},
-  {who:["김서윤"],  pieces:[P("Sonatina")]},
-  {who:["이아림"],  pieces:[P("Spiritoso Vivace","W. Gillock")]},
-  {who:["안서준"],  pieces:[P("Theme from Concerto in A minor","E. Grieg","피아노 협주곡(그리그)")]},
-  {who:["강윤성"],  pieces:[P("Etude Tempestoso"), P("Jurassic Park Theme","J. Williams","쥬라기 공원(영화)")]},
-  {who:["안상훈"],  pieces:[P("Toccata and Fugue in D minor","J. S. Bach","토카타와 푸가 d단조"), P("Secret Agent")]},
-  {who:["백도율"],  pieces:[P("Toccata Ritmico","D. Alexander")]},
-  {who:["송준영"],  pieces:[P("Flight of the Bumblebee","N. Rimsky-Korsakov","왕벌의 비행"), P("He's a Pirate","영화 〈캐리비안의 해적〉 OST","He's a Pirate")]},
-  {who:["배하진"],  pieces:[P("어둠의 토카타")]},
-  {who:["김채윤"],  pieces:[P("문라이트 소네트")]},
-  {who:["최윤서"],  pieces:[P("Storm Chasers","K. Olson")]},
-  {who:["류연휘"],  pieces:[P("Revolutionary Etude, Op.10 No.12","F. Chopin","혁명 에튀드")]},
-  {who:["안서준","백도율"], kind:"duo", pieces:[P("Mission Impossible Theme","L. Schifrin","미션 임파서블 시리즈")]},
-  {who:["김채윤","선생님"], kind:"duo", pieces:[P("캐논 변주곡","J. Pachelbel","카논(파헬벨)")]},
-  {who:["송준영","선생님"], kind:"fin", pieces:[P("죽음의 무도","C. Saint-Saëns","죽음의 무도(생상스)")]}
+  {who:["배은하"],  pieces:[BOOK("Holiday in Paris","W. Gillock")]},
+  {who:["문로아"],  pieces:[P("Forest Fantasy","","환상곡","form"), P("오페레타 〈박쥐〉 서곡 중","J. Strauss II","박쥐(오페레타)","song")]},
+  {who:["김서윤"],  pieces:[P("Sonatina","","소나티네","form")]},
+  {who:["이아림"],  pieces:[BOOK("Spiritoso Vivace","W. Gillock")]},
+  {who:["안서준"],  pieces:[P("Theme from Concerto in A minor","E. Grieg","피아노 협주곡(그리그)","song")]},
+  {who:["강윤성"],  pieces:[P("Etude Tempestoso","","연습곡","form"), P("Jurassic Park Theme","J. Williams","쥬라기 공원(영화)","film")]},
+  {who:["안상훈"],  pieces:[P("Toccata and Fugue in D minor","J. S. Bach","토카타와 푸가(BWV 565)","song"), BOOK("Secret Agent")]},
+  {who:["백도율"],  pieces:[P("Toccata Ritmico","D. Alexander","TOCCATA","form")]},
+  {who:["송준영"],  pieces:[P("Flight of the Bumblebee","N. Rimsky-Korsakov","왕벌의 비행","song"), P("He's a Pirate","영화 〈캐리비안의 해적〉 OST","캐리비안의 해적 시리즈","film")]},
+  {who:["배하진"],  pieces:[P("어둠의 토카타","","TOCCATA","form")]},
+  {who:["김채윤"],  pieces:[BOOK("문라이트 소네트")]},
+  {who:["최윤서"],  pieces:[BOOK("Storm Chasers","K. Olson")]},
+  {who:["류연휘"],  pieces:[P("Revolutionary Etude, Op.10 No.12","F. Chopin","프레데리크 쇼팽/에튀드","song")]},
+  {who:["안서준","백도율"], kind:"duo", pieces:[P("Mission Impossible Theme","L. Schifrin","미션 임파서블 시리즈","film")]},
+  {who:["김채윤","선생님"], kind:"duo", pieces:[P("캐논 변주곡","J. Pachelbel","카논(음악)","song")]},
+  {who:["송준영","선생님"], kind:"fin", pieces:[P("죽음의 무도","C. Saint-Saëns","죽음의 무도(교향시)","song")]}
 ];
 /* ========================================================= */
 
-const NAMU = q => "https://namu.wiki/Go?q=" + encodeURIComponent(q);
-const YT = p => "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.t + " " + p.c + " piano");
+const NAMU = title => "https://namu.wiki/w/" + title.split("/").map(encodeURIComponent).join("/");
+const KIND = {song:"곡 이야기", film:"영화 이야기", composer:"작곡가 이야기", form:"음악 형식 이야기", book:"피아노 소곡집 이야기"};
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const todo = txt => `<span class="todo">${txt || "추후 안내"}</span>`;
 const $ = id => document.getElementById(id);
@@ -375,8 +377,8 @@ function stageHTML(s){
   const tag = s.kind==="fin" ? '<span class="tag fin">피날레</span>' : s.kind==="duo" ? `<span class="tag duo">${s.who.length>2?"트리오":"듀엣"}</span>` : "";
   const who = s.who.map(nameBtn).join('<span class="amp">·</span>');
   const pcs = s.pieces.map(p=>`
-    <a class="piece" href="${p.w?NAMU(p.w):YT(p)}" target="_blank" rel="noopener">
-      <span class="t">${esc(p.t)}</span><span class="k">${p.w?"곡 이야기 ↗":"♪ 미리 듣기"}</span>
+    <a class="piece" href="${NAMU(p.w)}" target="_blank" rel="noopener">
+      <span class="t">${esc(p.t)}</span><span class="k">${KIND[p.k]} ↗</span>
       ${p.c?`<span class="c">${esc(p.c)}</span>`:""}
     </a>`).join("");
   return `<li class="item" data-names="${esc(s.who.join(" "))}" id="no${s.no}">
