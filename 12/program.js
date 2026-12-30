@@ -11,7 +11,7 @@ const INFO = {
   place:    "클라라 하우스",
   address:  "대전 유성구 도룡동 397-27",
   parking:  "",                       // 예: "건물 앞 주차장 이용 · 만차 시 인근 공영주차장"
-  phone:    "",                       // 예: "042-000-0000"
+  phone:    "010-3424-8634",
   instagram:"yullim_piano",           // @ 없이
   breakLen: "10분",
   about:    "",                       // 학원 소개 2~3문장
