@@ -38,6 +38,8 @@ button,input{font:inherit;color:inherit}
 .facts dt{font-size:12px;color:#e9cf9e;padding-top:2px}
 .facts dd{margin:0;font-size:16px}
 .facts small{display:block;color:#ead9bd;font-size:13px}
+.facts dd a{color:inherit;text-underline-offset:3px}
+.facts small a{display:inline-block;margin-top:4px}
 .cover .todo{color:#ead9bd;border-color:rgba(251,246,236,.5)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .stats div{border:1px solid rgba(251,246,236,.35);border-radius:10px;padding:8px 4px;text-align:center}

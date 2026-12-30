@@ -12,7 +12,8 @@ $("slogan").textContent = INFO.slogan;
 $("fDate").innerHTML = esc(INFO.date) + (INFO.dateNote ? `<small>${esc(INFO.dateNote)}</small>` : "");
 $("fPlace").innerHTML = esc(INFO.place) + `<small>${esc(INFO.address)}</small>`;
 $("fParking").innerHTML = INFO.parking ? esc(INFO.parking) : todo();
-$("fPhone").innerHTML = INFO.phone ? `<a href="tel:${INFO.phone.replace(/[^0-9]/g,"")}">${esc(INFO.phone)}</a>` : todo();
+$("fPhone").innerHTML = (INFO.phone ? `<a href="tel:${INFO.phone.replace(/[^0-9]/g,"")}">${esc(INFO.phone)}</a>` : todo())
+  + (INFO.instagram ? `<small><a href="https://www.instagram.com/${encodeURIComponent(INFO.instagram)}/" target="_blank" rel="noopener">인스타그램 @${esc(INFO.instagram)} ↗</a></small>` : "");
 $("mapBtn").href = "https://map.naver.com/p/search/" + encodeURIComponent(INFO.address);
 $("breakLen").textContent = INFO.breakLen;
 const players = new Set(STAGES.flatMap(s=>s.who).filter(n=>n!=="선생님"));
