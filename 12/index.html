@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/recital.css?v=20261231b">
+<link rel="stylesheet" href="../assets/recital.css?v=20261231c">
 <!-- 이 회차의 정보·명단 (테마 선택 포함) -->
-<script src="program.js?v=20261231b"></script>
+<script src="program.js?v=20261231c"></script>
 <!-- 테마: program.js의 INFO.theme, 미리보기는 주소 끝에 ?theme=grand / spring / score -->
 <script>
 (function(){
   var q = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
   var t = q || (typeof INFO !== "undefined" && INFO.theme) || "";
-  if (/^[a-z-]+$/.test(t)) document.write('<link rel="stylesheet" href="../assets/themes/' + t + '.css?v=20261231b">');
+  if (/^[a-z-]+$/.test(t)) document.write('<link rel="stylesheet" href="../assets/themes/' + t + '.css?v=20261231c">');
 })();
 </script>
 </head>
@@ -76,8 +76,8 @@
   </section>
 
   <section>
-    <div class="eyebrow">ETIQUETTE</div>
-    <h2>관람 안내</h2>
+    <div class="eyebrow">NOTICE</div>
+    <h2>공지사항</h2>
     <ul class="rules">
       <li><span class="ic">1</span><div><strong>휴대폰은 무음으로</strong><span>이 페이지는 화면 밝기를 낮춰서 봐 주세요.</span></div></li>
       <li><span class="ic">2</span><div><strong>입장·이동은 무대와 무대 사이에</strong><span>연주 중에는 출입문 앞에서 잠시 기다려 주세요.</span></div></li>
@@ -135,6 +135,6 @@
 </div>
 
 <!-- 모든 회차 공통 기능 -->
-<script src="../assets/recital.js?v=20261231b"></script>
+<script src="../assets/recital.js?v=20261231c"></script>
 </body>
 </html>
