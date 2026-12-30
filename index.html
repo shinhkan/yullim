@@ -106,8 +106,8 @@ section h2{font-size:24px;margin-bottom:12px}
 .tag.duo{border-color:#d9bfc4;color:var(--curtain)}
 .tag.fin{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .pieces{display:grid;gap:6px}
-.piece{text-decoration:none;color:var(--ink);display:block}
-.piece .t{font-family:var(--font-display);font-size:16px;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat}
+.piece{color:var(--ink);display:block}
+.piece .t{font-family:var(--font-display);font-size:16px}
 .piece .k{font-size:11px;color:var(--gold);margin-left:4px;white-space:nowrap}
 .piece .c{display:block;font-size:13px;color:var(--muted)}
 
@@ -230,7 +230,7 @@ footer .thanks{font-family:var(--font-display);font-size:17px;color:var(--ink);m
   <section id="part1">
     <div class="eyebrow">PART 1</div>
     <h2>1부</h2>
-    <div class="legend"><i><span class="dot"></span>이름: 연주자 카드·소개 영상</i><i><span class="ul"></span>곡명: 나무위키 곡 이야기</i></div>
+    <div class="legend"><i><span class="dot"></span>이름: 연주자 카드·소개 영상</i></div>
     <ol class="prog" id="list1"></ol>
   </section>
 
@@ -377,10 +377,10 @@ function stageHTML(s){
   const tag = s.kind==="fin" ? '<span class="tag fin">피날레</span>' : s.kind==="duo" ? `<span class="tag duo">${s.who.length>2?"트리오":"듀엣"}</span>` : "";
   const who = s.who.map(nameBtn).join('<span class="amp">·</span>');
   const pcs = s.pieces.map(p=>`
-    <a class="piece" href="${NAMU(p.w)}" target="_blank" rel="noopener">
-      <span class="t">${esc(p.t)}</span><span class="k">${KIND[p.k]} ↗</span>
+    <div class="piece">
+      <span class="t">${esc(p.t)}</span>
       ${p.c?`<span class="c">${esc(p.c)}</span>`:""}
-    </a>`).join("");
+    </div>`).join("");
   return `<li class="item" data-names="${esc(s.who.join(" "))}" id="no${s.no}">
     <div class="no">${String(s.no).padStart(2,"0")}</div>
     <div><div class="who">${who}${tag}</div><div class="pieces">${pcs}</div></div>
