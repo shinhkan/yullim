@@ -1,0 +1,28 @@
+/* 시안 B · 봄날 음표 — 아이들 무대에 어울리는 밝은 색, 둥근 손글씨풍 제목 */
+@import url("https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap");
+:root{--paper:#fbf9ff;--ink:#2b2453;--muted:#6f6893;--line:#e6e1f3;--curtain:#e2557a;--gold:#f0a030;--card:#ffffff;
+  --font-display:"Jua","Gowun Dodum",sans-serif;--font-body:"Gowun Dodum","Apple SD Gothic Neo",sans-serif}
+body{font-weight:400}
+.cover{background:#ffe4ea;color:var(--ink);padding:44px 24px 64px}
+.cover::before{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23e2557a' fill-opacity='.16'%3E%3Cellipse cx='30' cy='52' rx='9' ry='6.5' transform='rotate(-20 30 52)'/%3E%3Crect x='37' y='14' width='3' height='38'/%3E%3Cpath d='M40 14c8 4 14 10 12 20-2-6-6-9-12-11z'/%3E%3Cellipse cx='112' cy='122' rx='9' ry='6.5' transform='rotate(-20 112 122)'/%3E%3Cellipse cx='140' cy='112' rx='9' ry='6.5' transform='rotate(-20 140 112)'/%3E%3Crect x='119' y='84' width='3' height='38'/%3E%3Crect x='147' y='74' width='3' height='38'/%3E%3Cpath d='M119 84l31-10v7l-31 10z'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px}
+.cover::after{content:"";position:absolute;left:-40px;right:-40px;bottom:-1px;height:46px;background:var(--paper);border-radius:50% 50% 0 0/100% 100% 0 0}
+.keys{display:none}
+.edition{color:var(--curtain);font-family:var(--font-display);letter-spacing:.08em;font-size:14px}
+.cover h1{font-weight:400;font-size:42px;line-height:1.22;color:var(--ink)}
+.cover h1::first-line{color:var(--curtain)}
+.cover .sub{color:#7a5a86;font-family:var(--font-body)}
+.facts{background:#fff;border:0;border-radius:18px;padding:4px 16px;box-shadow:0 6px 18px rgba(226,85,122,.12)}
+.facts div{border-color:#f3e7ee}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--curtain);font-weight:700}
+.facts small,.cover .todo{color:var(--muted)}
+.cover .todo{border-color:#d9d2ea}
+.stats{margin-bottom:24px}
+.stats div{background:#fff;border:0;border-radius:16px}
+.stats b{color:var(--curtain);font-family:var(--font-display);font-weight:400}
+.stats span{color:var(--muted)}
+.btn{border-radius:999px;border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.btn.solid{background:var(--curtain);color:#fff;border-color:var(--curtain)}
+.no{font-family:var(--font-display)}
+.intermission{background:#2b2453}

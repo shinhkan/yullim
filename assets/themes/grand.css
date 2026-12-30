@@ -1,0 +1,22 @@
+/* 시안 A · 그랜드 콘서트 — 검은 무대, 금색 조명, 명조 제목 */
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+:root{--paper:#f5f2eb;--ink:#15171d;--muted:#6a6c73;--line:#e2ddd2;--curtain:#15171d;--gold:#b08a46;--card:#ffffff;
+  --font-display:"Nanum Myeongjo","Gowun Batang",serif;--font-body:"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+.cover{background:radial-gradient(120% 70% at 50% 0%,#463b25 0%,#1d1c1f 55%,#121317 100%);color:#efe6d2;padding:52px 30px 34px}
+.cover::before{background:none;inset:12px;border:1px solid rgba(208,174,108,.45);border-radius:2px}
+.cover::after{content:attr(data-ed);position:absolute;right:18px;top:26px;font-family:var(--font-display);font-weight:800;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(208,174,108,.38);pointer-events:none}
+.keys{display:none}
+.edition{color:#d0ae6c;letter-spacing:.32em;font-size:11px}
+.cover h1{font-weight:800;font-size:40px;color:#f3e6c4;line-height:1.28;margin-top:18px}
+.cover .sub{color:#cdbb93;font-style:normal}
+.facts,.facts div{border-color:rgba(208,174,108,.28)}
+.facts dt,.stats span{color:#d0ae6c}
+.facts small,.cover .todo{color:#bfb39a}
+.cover .todo{border-color:rgba(208,174,108,.45)}
+.stats div{border-color:rgba(208,174,108,.35);border-radius:2px}
+.stats b{color:#f3e6c4}
+.btn{border-color:rgba(208,174,108,.6);border-radius:2px;color:#efe6d2}
+.btn.solid{background:#d0ae6c;color:#15171d;border-color:#d0ae6c}
+.kid .nm{border-bottom-color:var(--gold)}
+.kid .play{background:var(--gold)}
+.sheet-av{background:var(--ink);color:#d0ae6c}

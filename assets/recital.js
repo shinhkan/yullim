@@ -132,6 +132,7 @@ window.addEventListener("scroll", markTab, {passive:true});
 markTab();
 
 /* 회차 제목 */
+$("cover").dataset.ed = INFO.edition;
 document.title = `율림피아노 제${INFO.edition}회 연주회`;
 $("edTitle").innerHTML = `제${INFO.edition}회<br>율림피아노 연주회`;
 $("edLine").textContent = `YULLIM PIANO · THE ${INFO.edition}TH RECITAL`;
