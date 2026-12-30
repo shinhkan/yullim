@@ -86,7 +86,10 @@ section h2{font-size:24px;margin-bottom:12px}
 .item.hit{background:linear-gradient(90deg,rgba(169,130,63,.14),transparent);margin:0 -20px;padding-left:20px;padding-right:20px}
 .no{font-family:var(--font-display);font-size:22px;color:var(--gold);line-height:1.25;font-variant-numeric:tabular-nums}
 .who{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}
-.kid{background:none;border:0;padding:0;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-bottom:2px solid var(--curtain);line-height:1.35}
+.kid{background:none;border:0;padding:0;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.35;text-align:left}
+.kid .nm{border-bottom:2px solid var(--curtain)}
+.face{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--paper);border:2px solid var(--line);color:var(--curtain);font-family:var(--font-display);font-size:14px;font-weight:700}
+.face img,.sheet-av img{width:100%;height:100%;object-fit:cover;display:block}
 .kid .play{width:15px;height:15px;border-radius:50%;background:var(--curtain);display:inline-grid;place-items:center;flex:none}
 .kid .play::after{content:"";border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:2px}
 .amp{color:var(--muted);font-size:14px}
@@ -136,7 +139,7 @@ footer .thanks{font-family:var(--font-display);font-size:17px;color:var(--ink);m
 .open .sheet{transform:translate(-50%,0)}
 .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
 .sheet-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.sheet-av{width:60px;height:60px;border-radius:50%;background:var(--curtain);color:#fbf6ec;display:grid;place-items:center;font-family:var(--font-display);font-size:24px;flex:none}
+.sheet-av{width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--curtain);color:#fbf6ec;display:grid;place-items:center;font-family:var(--font-display);font-size:26px;flex:none;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .sheet h3{font-size:22px}
 .sheet .meta{font-size:13px;color:var(--muted)}
 .stage{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}

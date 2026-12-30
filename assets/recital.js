@@ -21,9 +21,32 @@ $("sStages").textContent = STAGES.length;
 $("sPieces").textContent = STAGES.reduce((a,s)=>a+s.pieces.length,0);
 
 /* 프로그램 */
+/* 사진: 구글 드라이브 공유 링크 → 이미지 주소 */
+const PHOTO_MAP = (typeof PHOTOS === "object" && PHOTOS) || {};
+function photoURL(name){
+  const link = (PHOTO_MAP[name] || "").trim();
+  if(!link) return "";
+  const m = link.match(/\/d\/([\w-]{10,})/) || link.match(/[?&]id=([\w-]{10,})/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : link;
+}
+const initial = name => name.length >= 3 ? name.slice(1) : name;
+function faceHTML(name, cls){
+  const url = photoURL(name);
+  return `<span class="${cls}" aria-hidden="true" data-ini="${esc(initial(name))}">${url
+    ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    : esc(initial(name))}</span>`;
+}
+/* 사진을 불러오지 못하면 이름 글자로 대체 */
+document.addEventListener("error", e=>{
+  const img = e.target;
+  if(img.tagName === "IMG" && img.parentElement && img.parentElement.dataset.ini !== undefined){
+    const box = img.parentElement; box.textContent = box.dataset.ini;
+  }
+}, true);
+
 function nameBtn(n){
   if(n==="선생님") return `<span class="teacher">선생님</span>`;
-  return `<button class="kid" type="button" data-name="${esc(n)}"><span class="play" aria-hidden="true"></span>${esc(n)}</button>`;
+  return `<button class="kid" type="button" data-name="${esc(n)}">${faceHTML(n,"face")}<span class="nm">${esc(n)}</span><span class="play" aria-hidden="true"></span></button>`;
 }
 function stageHTML(s){
   const tag = s.kind==="fin" ? '<span class="tag fin">피날레</span>' : s.kind==="duo" ? `<span class="tag duo">${s.who.length>2?"트리오":"듀엣"}</span>` : "";
@@ -59,7 +82,7 @@ const app = $("app");
 let lastFocus = null;
 function openSheet(name){
   const mine = STAGES.filter(s=>s.who.includes(name));
-  $("sAv").textContent = name.slice(-2,-1) || name[0];
+  const av = $("sAv"); av.outerHTML = faceHTML(name,"sheet-av").replace('class="sheet-av"','class="sheet-av" id="sAv"');
   $("sName").textContent = name;
   $("sMeta").textContent = mine.map(s=>`${s.part}부 ${s.no}번`).join(" · ");
   $("sStage").innerHTML = mine.map(s=>`<li><span class="n">${String(s.no).padStart(2,"0")}</span><div>${s.pieces.map(p=>`<b>${esc(p.t)}</b>`).join("")}<span>${s.who.length>1?"함께: "+esc(s.who.filter(n=>n!==name).join(", ")):"독주"}</span></div></li>`).join("");
