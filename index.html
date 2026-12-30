@@ -187,7 +187,7 @@ footer .thanks{font-family:var(--font-display);font-size:17px;color:var(--ink);m
 
     <div class="cta">
       <a class="btn solid" href="#part1">연주 순서 보기</a>
-      <a class="btn" id="mapBtn" href="#">네이버 지도 ↗</a>
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">네이버 지도 ↗</a>
     </div>
   </header>
 
@@ -269,7 +269,7 @@ footer .thanks{font-family:var(--font-display);font-size:17px;color:var(--ink);m
       <div><h3 id="sName"></h3><div class="meta" id="sMeta"></div></div>
     </div>
     <ul class="stage" id="sStage"></ul>
-    <a class="video" id="sVideo" href="#">▶ 소개 영상 보기</a>
+    <a class="video" id="sVideo" href="#" target="_blank" rel="noopener">▶ 소개 영상 보기</a>
     <button class="close" type="button" id="sClose">닫기</button>
   </div>
 </div>
@@ -375,7 +375,7 @@ function stageHTML(s){
   const tag = s.kind==="fin" ? '<span class="tag fin">피날레</span>' : s.kind==="duo" ? `<span class="tag duo">${s.who.length>2?"트리오":"듀엣"}</span>` : "";
   const who = s.who.map(nameBtn).join('<span class="amp">·</span>');
   const pcs = s.pieces.map(p=>`
-    <a class="piece" href="${p.w?NAMU(p.w):YT(p)}">
+    <a class="piece" href="${p.w?NAMU(p.w):YT(p)}" target="_blank" rel="noopener">
       <span class="t">${esc(p.t)}</span><span class="k">${p.w?"곡 이야기 ↗":"♪ 미리 듣기"}</span>
       ${p.c?`<span class="c">${esc(p.c)}</span>`:""}
     </a>`).join("");
@@ -391,12 +391,12 @@ $("list2").innerHTML = STAGES.filter(s=>s.part===2).map(stageHTML).join("");
 $("aboutText").innerHTML = INFO.about ? `<p>${esc(INFO.about)}</p>` : `<p>율림피아노는 매년 연주회를 열어 아이들이 무대에 설 기회를 만들고 있습니다. 올해로 열두 번째 무대입니다.</p>`;
 $("history").innerHTML = INFO.history.map((h,i,a)=>`<li class="${i===a.length-1?"now":""}"><div class="y">${h[0]?esc(h[0]):todo("연도")}</div><div class="t">${esc(h[1])}</div></li>`).join("");
 $("links").innerHTML = `
-  <a class="link-row" href="${INFO.instagram?"https://www.instagram.com/"+encodeURIComponent(INFO.instagram)+"/":"#about"}">
+  <a class="link-row" target="_blank" rel="noopener" href="${INFO.instagram?"https://www.instagram.com/"+encodeURIComponent(INFO.instagram)+"/":"#about"}">
     <span class="ic ig">IG</span>
     <div><b>인스타그램 ${INFO.instagram?"@"+esc(INFO.instagram):""}</b><span>${INFO.instagram?"오늘 연주회 사진과 영상이 올라옵니다":"계정 주소 추후 안내"}</span></div><em>↗</em>
   </a>
   ${INFO.phone?`<a class="link-row" href="tel:${INFO.phone.replace(/[^0-9]/g,"")}"><span class="ic ph">☎</span><div><b>상담 문의</b><span>${esc(INFO.phone)}</span></div><em>↗</em></a>`:""}
-  <a class="link-row" href="https://map.naver.com/p/search/${encodeURIComponent(INFO.address)}">
+  <a class="link-row" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(INFO.address)}">
     <span class="ic mp">N</span><div><b>공연장 위치</b><span>${esc(INFO.place)} · ${esc(INFO.address)}</span></div><em>↗</em>
   </a>`;
 
