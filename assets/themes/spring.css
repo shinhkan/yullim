@@ -26,3 +26,4 @@ body{font-weight:400}
 .btn.solid{background:var(--curtain);color:#fff;border-color:var(--curtain)}
 .no{font-family:var(--font-display)}
 .intermission{background:#2b2453}
+.bar{background:rgba(251,249,255,.97)}
